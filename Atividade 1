@@ -1,0 +1,49 @@
+class Veiculo:
+    def __init__(self, marca, modelo, cor):
+        self.marca = marca
+        self.modelo = modelo
+        self.cor = cor
+
+    def exibir(self, placa, vaga):
+        print(f"{self.marca} {self.modelo} {self.cor} | Placa: {placa} | Vaga: {vaga}")
+
+
+class FabricaVeiculo:
+    veiculos = {}
+
+    @classmethod
+    def obter_veiculo(cls, marca, modelo, cor):
+        chave = (marca, modelo, cor)
+
+        if chave not in cls.veiculos:
+            cls.veiculos[chave] = Veiculo(marca, modelo, cor)
+            print("Novo veículo criado.")
+
+        return cls.veiculos[chave]
+
+
+carro1 = FabricaVeiculo.obter_veiculo(
+    "Toyota", "Corolla", "Prata"
+)
+
+carro2 = FabricaVeiculo.obter_veiculo(
+    "Toyota", "Corolla", "Prata"
+)
+
+carro3 = FabricaVeiculo.obter_veiculo(
+    "Honda", "Civic", "Preto"
+)
+
+carro4 = FabricaVeiculo.obter_veiculo(
+    "Ford", "Ka", "Branco"
+)
+
+carro5 = FabricaVeiculo.obter_veiculo(
+    "Honda", "Civic", "Preto"
+)
+
+carro1.exibir("ABC1234", 12)
+carro2.exibir("XYZ9876", 18)
+carro3.exibir("AAA1111", 22)
+carro4.exibir("BBB2222", 30)
+carro5.exibir("CCC3333", 15)
